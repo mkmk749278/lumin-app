@@ -88,10 +88,46 @@ dependency_overrides:
   # Remove once jni publishes a release whose Android build script does
   # not require the Kotlin plugin.
   jni: 1.0.0
+  # The jni pin holds only while nothing above it demands a newer jni.
+  # jni_flutter 1.1.0 (bindings expect jni ^1.2.0) and
+  # shared_preferences_android 2.5.5 (^1.1.0) did, and `flutter create`
+  # re-resolved to them: every APK build from 2026-11-20 on failed at
+  # kernel compile with "The generated bindings expect package:jni ^1.x,
+  # but 1.0.x was imported". Held at the versions in pubspec.lock, which
+  # built green on 2026-09-28. Remove together with the jni pin.
+  jni_flutter: 1.0.1
+  shared_preferences_android: 2.4.23
 
 flutter:
   uses-material-design: true
+  # Lumin 2.0 type (2026-11-26): Inter for UI, JetBrains Mono for every
+  # price, PnL, R:R and timestamp. Bundled rather than fetched at runtime so
+  # the first frame is already in the right face and no font CDN is a
+  # dependency of a trading screen. SIL OFL 1.1 (assets/fonts/OFL-*.txt).
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-400.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-500.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-600.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-700.ttf
+          weight: 700
+        - asset: assets/fonts/Inter-800.ttf
+          weight: 800
+    - family: JetBrainsMono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-400.ttf
+          weight: 400
+        - asset: assets/fonts/JetBrainsMono-500.ttf
+          weight: 500
+        - asset: assets/fonts/JetBrainsMono-700.ttf
+          weight: 700
   assets:
+    - assets/fonts/OFL-Inter.txt
+    - assets/fonts/OFL-JetBrainsMono.txt
     # Market Charts — vendored TradingView Lightweight Charts + WebView host.
     - assets/chart/
     # Coin icons for the Markets list (CC0, see assets/coins/LICENSE.md).

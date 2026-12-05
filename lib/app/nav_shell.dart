@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../data/app_config.dart';
 import '../data/notification_service.dart';
+import '../shared/widgets/notification_soft_prompt.dart';
 import '../features/auth/widgets/account_required.dart';
 import '../features/charts/charts_page.dart';
 import '../features/install/install_banner.dart';
@@ -56,12 +57,13 @@ class _NavShellState extends State<NavShell> with WidgetsBindingObserver {
     false,
   ];
 
+  // Lumin 2.0 (2026-11-26): an institutional desk, not a signal bot.
   static const _destinations = <NavigationDestination>[
-    NavigationDestination(icon: Icon(Icons.monitor_heart_outlined), selectedIcon: Icon(Icons.monitor_heart), label: 'Pulse'),
-    NavigationDestination(icon: Icon(Icons.bolt_outlined), selectedIcon: Icon(Icons.bolt), label: 'Signals'),
-    NavigationDestination(icon: Icon(Icons.candlestick_chart_outlined), selectedIcon: Icon(Icons.candlestick_chart), label: 'Charts'),
-    NavigationDestination(icon: Icon(Icons.swap_vert_outlined), selectedIcon: Icon(Icons.swap_vert), label: 'Trade'),
-    NavigationDestination(icon: Icon(Icons.menu), selectedIcon: Icon(Icons.menu_open), label: 'Menu'),
+    NavigationDestination(icon: Icon(Icons.dashboard_outlined), selectedIcon: Icon(Icons.dashboard), label: 'Desk'),
+    NavigationDestination(icon: Icon(Icons.bolt_outlined), selectedIcon: Icon(Icons.bolt), label: 'Setups'),
+    NavigationDestination(icon: Icon(Icons.candlestick_chart_outlined), selectedIcon: Icon(Icons.candlestick_chart), label: 'Markets'),
+    NavigationDestination(icon: Icon(Icons.swap_vert_outlined), selectedIcon: Icon(Icons.swap_vert), label: 'Execution'),
+    NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Account'),
   ];
 
   // 2026-05-19: lifecycle plumbing for AutoTradeWatcher removed.  Server-
@@ -84,7 +86,12 @@ class _NavShellState extends State<NavShell> with WidgetsBindingObserver {
         .addListener(_onNotificationRoute);
     // A push tapped before this shell mounted (cold start) is already
     // sitting in the notifier — consume it on first frame.
-    WidgetsBinding.instance.addPostFrameCallback((_) => _onNotificationRoute());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _onNotificationRoute();
+      // The notification permission is asked here, inside the signed-in
+      // app, never on the splash (2026-11-26).
+      maybeOfferNotificationPrompt(context);
+    });
   }
 
   @override
