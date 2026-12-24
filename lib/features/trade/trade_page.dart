@@ -830,8 +830,8 @@ class _TradePageState extends State<TradePage>
             label: 'Paper mode off',
             description: 'Flip the toggle above to start simulating fills '
                 'against the engine\'s paper book.  Server-side live '
-                'auto-trade is configured separately in Settings → '
-                'Auto-trade & execution.',
+                'auto-trade is configured separately in '
+                'Account → Auto-trade & execution.',
           )
         else ...[
           const SizedBox(height: LuminSpacing.md),
@@ -1375,7 +1375,7 @@ class _PositionRow extends StatelessWidget {
             ),
             const Spacer(),
             Text(
-              '${pnlPositive ? '+' : ''}\$${p.pnlUsd.toStringAsFixed(2)}',
+              formatPnl(p.pnlUsd),
               style: TextStyle(
                 color: pnlPositive ? LuminColors.success : LuminColors.loss,
                 fontSize: 14,
@@ -1873,7 +1873,7 @@ class _ServerPositionsCard extends StatelessWidget {
                               'right now.  When an eligible signal fires, Lumin '
                               'places the order and it shows up here.\n\n'
                               'A signal can still be running in the feed after '
-                              'your position has closed — the Signals tab shows '
+                              'your position has closed — the Setups tab shows '
                               'what the setup is doing, this shows what your '
                               'account is holding.'
                           // Not the same sentence, because it is not the same
@@ -2060,17 +2060,11 @@ String _liqSuffix(double? liq, double? leverage) {
   return parts.isEmpty ? '' : ' • ${parts.join(' • ')}';
 }
 
-String _fmtPrice(double v) {
-  if (v >= 1000) return v.toStringAsFixed(2);
-  if (v >= 1) return v.toStringAsFixed(4);
-  return v.toStringAsFixed(6);
-}
+// The same price reads the same on every screen: the Setups card already used
+// the shared formatter while this one printed 29005.50 beside its 29,005.50.
+String _fmtPrice(double v) => formatPrice(v);
 
-String _fmtQty(double v) {
-  if (v >= 1000) return v.toStringAsFixed(0);
-  if (v >= 1) return v.toStringAsFixed(3);
-  return v.toStringAsFixed(6);
-}
+String _fmtQty(double v) => formatQty(v);
 
 class _ServerPositionRow extends StatefulWidget {
   const _ServerPositionRow({required this.position, this.onClosed});
@@ -2281,8 +2275,7 @@ class _ServerPositionRowState extends State<_ServerPositionRow> {
                   ),
                   if (pnlUsd != null)
                     Text(
-                      '${pnlUsd >= 0 ? '+' : ''}'
-                      '\$${pnlUsd.abs() >= 1 ? pnlUsd.toStringAsFixed(2) : pnlUsd.toStringAsFixed(4)}',
+                      formatPnl(pnlUsd, decimals: pnlUsd.abs() >= 1 ? 2 : 4),
                       style: TextStyle(
                         color: pnlColor,
                         fontSize: 11,

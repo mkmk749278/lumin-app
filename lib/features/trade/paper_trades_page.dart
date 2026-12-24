@@ -335,8 +335,7 @@ class _PaperTradesPageState extends State<PaperTradesPage> {
                 ? 'Paper book already flat — nothing to close.'
                 : 'Closed ${resp.closedCount} paper position'
                     '${resp.closedCount == 1 ? "" : "s"} (realised PnL '
-                    '${resp.realisedPnlTotal >= 0 ? "+" : ""}'
-                    '\$${resp.realisedPnlTotal.toStringAsFixed(2)}).',
+                    '${formatPnl(resp.realisedPnlTotal)}).',
           ),
           duration: const Duration(seconds: 3),
           backgroundColor: LuminColors.success,
@@ -943,7 +942,7 @@ class _EmptyState extends StatelessWidget {
           ),
           const SizedBox(height: LuminSpacing.sm),
           const Text(
-            'Enable Paper mode in the Trade tab — every signal the engine fires will paper-trade automatically. No real funds, no risk.',
+            'Turn on Paper on the Execution tab — every signal the engine fires will paper-trade automatically. No real funds, no risk.',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: LuminColors.textSecondary,

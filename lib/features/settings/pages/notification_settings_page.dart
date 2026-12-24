@@ -136,7 +136,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
                   title: 'Market alerts',
                   subtitle:
                       'RSI extremes, divergences, abnormal volatility and '
-                      'S/R proximity — the Pulse → Alerts feed.',
+                      'S/R proximity — the Desk → Alerts feed.',
                   value: _alertsEnabled,
                   onChanged: _setAlerts,
                 ),

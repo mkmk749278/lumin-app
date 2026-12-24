@@ -1338,8 +1338,8 @@ class DispatchEventTranslation {
           headline: 'Position size too small',
           action: 'Your position size is too small to open '
               '${symbol.isEmpty ? 'this' : 'a $symbol'} order at the '
-              'current price after lot-size rounding. Go to Settings → '
-              'Auto-trade and increase your position size to at least '
+              'current price after lot-size rounding. Go to '
+              'Account → Auto-trade & execution and increase your position size to at least '
               '\$10.',
           severity: DispatchEventSeverity.userAction,
         );

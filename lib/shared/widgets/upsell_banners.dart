@@ -382,7 +382,16 @@ class UpgradeBannerCard extends StatelessWidget {
 /// CTA to the channel-appropriate paywall. One close hides it on every tab
 /// for [kUpsellSnooze].
 class UpgradeBanner extends StatefulWidget {
-  const UpgradeBanner({super.key, this.slot = 'upgrade', this.compact = false});
+  const UpgradeBanner({
+    super.key,
+    this.slot = 'upgrade',
+    this.compact = false,
+    this.gap = 0,
+  });
+
+  /// Space under the card. Held here, not at the call site, so a dismissed
+  /// or hidden banner leaves no empty band behind.
+  final double gap;
 
   /// Which surface this copy sits on (kept for call-site readability; the
   /// dismissal is deliberately NOT per slot any more).
@@ -414,12 +423,17 @@ class _UpgradeBannerState extends State<UpgradeBanner> {
         if (dismissed.contains('upgrade')) return const SizedBox.shrink();
         return ValueListenableBuilder<int>(
           valueListenable: scope.tierRevision,
-          builder: (context, _, __) => UpgradeBannerCard(
-            tier: scope.tier,
-            compact: widget.compact,
-            onSeePlans: () => openPaywall(context),
-            onDismiss: () => dismissUpsell('upgrade'),
-          ),
+          builder: (context, _, __) => tierRank(scope.tier) >= 3
+              ? const SizedBox.shrink()
+              : Padding(
+                  padding: EdgeInsets.only(bottom: widget.gap),
+                  child: UpgradeBannerCard(
+                    tier: scope.tier,
+                    compact: widget.compact,
+                    onSeePlans: () => openPaywall(context),
+                    onDismiss: () => dismissUpsell('upgrade'),
+                  ),
+                ),
         );
       },
     );

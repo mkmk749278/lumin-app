@@ -203,7 +203,7 @@ class _TosAcceptancePageState extends State<TosAcceptancePage> {
               heading: '7. Right to disconnect',
               body:
                   'You can disconnect your Binance key at any time from '
-                  'Settings → Server-side auto-trade.  Disconnection '
+                  'Account → Auto-trade & execution.  Disconnection '
                   'cancels any open orders Lumin has placed on your '
                   'behalf and stops all future order placement.',
             ),

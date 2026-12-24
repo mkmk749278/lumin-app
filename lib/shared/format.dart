@@ -36,13 +36,25 @@ String formatPrice(num value) {
 }
 
 /// P&L in USD with explicit sign and currency symbol.  '+\$12.84' / '-\$3.20'.
-String formatPnl(num usd) {
+///
+/// Every signed dollar figure goes through here. Built by hand, the sign
+/// lands after the symbol for a loss: `$-0.0720` (seen 2026-12-24).
+String formatPnl(num usd, {int decimals = 2}) {
   final absV = usd.abs().toDouble();
-  final s = absV.toStringAsFixed(2);
+  final s = absV.toStringAsFixed(decimals);
   final parts = s.split('.');
   final integer = _withSeparators(parts[0]);
   final body = '\$$integer.${parts[1]}';
   return usd >= 0 ? '+$body' : '-$body';
+}
+
+/// Position size: enough digits to be exact at any price, no trailing zeros
+/// (`0.017`, not `0.017000`).
+String formatQty(num qty) {
+  final a = qty.abs();
+  final s = qty.toStringAsFixed(a >= 1000 ? 0 : (a >= 1 ? 3 : 6));
+  if (!s.contains('.')) return s;
+  return s.replaceFirst(RegExp(r'\.?0+$'), '');
 }
 
 /// Percentage with explicit sign.  '+1.28%' / '-0.45%'.

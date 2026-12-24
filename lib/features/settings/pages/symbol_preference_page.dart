@@ -336,7 +336,7 @@ class _SymbolPreferenceBodyState extends State<_SymbolPreferenceBody> {
               icon: Icons.block,
               label: 'Block all (opt-out)',
               subtitle: 'No pairs trigger auto-trade orders for you. '
-                  'Signals still appear in Pulse / Signals tabs.',
+                  'Signals still appear in Desk and Setups.',
               destructive: true,
             ),
           ],

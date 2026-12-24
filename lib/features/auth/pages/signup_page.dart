@@ -285,7 +285,7 @@ class _SignupPageState extends State<SignupPage> {
                 const SizedBox(height: LuminSpacing.md),
                 const Text(
                   'You can change any of these later from '
-                  'Menu → Profile.',
+                  'Account → Profile.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: LuminColors.textMuted,
