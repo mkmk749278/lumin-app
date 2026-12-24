@@ -28,11 +28,11 @@ void main() {
 
   test('no hardcoded analyst count', () {
     expect(
-      RegExp(r'\d+\s*AI analysts').hasMatch(code),
+      RegExp(r'\d+\s*(AI analysts|strategies)').hasMatch(code),
       isFalse,
       reason: 'A number here cannot be checked against the engine and will '
-          'go stale on the next evaluator. Say "AI analysts" and let the '
-          'Agents page carry the count.',
+          'go stale on the next evaluator. Say "strategies" and let the '
+          'Strategies page carry the count.',
     );
     expect(
       RegExp(r'\d+\s*(AI\s*)?analysts score').hasMatch(code),

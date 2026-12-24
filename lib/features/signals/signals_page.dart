@@ -1086,8 +1086,8 @@ class _SignalCard extends StatelessWidget {
                 child: Row(
                   children: [
                     // The only piece of this row that may shrink: it gets all
-                    // spare width first and truncates last, so the pills and
-                    // the confidence label never push the card past its edge
+                    // spare width first and truncates last, so the
+                    // pills never push the card past its edge
                     // (0.4px overflow at 1.3x text on 360dp, 2026-09-23).
                     Flexible(
                       child: Text(
@@ -1151,16 +1151,11 @@ class _SignalCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: LuminSpacing.sm),
-              // Handoff §11: this read "82.9 A" and left the reader to guess
-              // what the number was, what the letter was, and whether either
-              // meant the trade was likely to win. It says what it is now,
-              // and tapping it explains the scale — including, explicitly,
-              // that it is not a probability of profit.
-              _ConfidenceBadge(
-                confidence: sig.confidence,
-                grade: sig.tier,
-              ),
+              // No confidence figure or setup grade here (owner, 2026-12-24).
+              // Over 4,441 closed signals the score had a 0.03 rank
+              // correlation with the result, and it was the largest badge on
+              // the card. Both live in the detail sheet, with their
+              // explanation: see [_explainConfidence].
             ],
           ),
           const SizedBox(height: LuminSpacing.xs),
@@ -2155,8 +2150,16 @@ class _TradeDetailsCard extends StatelessWidget {
       _cell('TP2', formatPrice(sig.tp2)),
       // Two cells, not "73.9 (A)". The parenthesis reads as a qualifier of
       // the figure; the tier is a separate stamp taken earlier in scoring and
-      // routinely disagrees with it. See [_ConfidenceBadge].
-      _cell('Confidence', sig.confidence.toStringAsFixed(1)),
+      // routinely disagrees with it. See [_explainConfidence].
+      InkWell(
+        borderRadius: BorderRadius.circular(LuminRadii.sm),
+        onTap: () => _explainConfidence(context, sig.confidence, sig.tier),
+        child: _cell(
+          'Confidence',
+          sig.confidence.toStringAsFixed(1),
+          hint: true,
+        ),
+      ),
       if (sig.tier.trim().isNotEmpty) _cell('Setup grade', sig.tier),
       _cell('Status', signalStatusLabel(sig.status)),
       if (holdMins != null)
@@ -2216,17 +2219,37 @@ class _TradeDetailsCard extends StatelessWidget {
   }
 
   /// One label/value cell in the two-column grid.
-  Widget _cell(String label, String value, {Color? color}) {
+  Widget _cell(
+    String label,
+    String value, {
+    Color? color,
+    bool hint = false,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(
-            color: LuminColors.textMuted,
-            fontSize: 11,
-            fontWeight: FontWeight.w500,
-          ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                label,
+                style: const TextStyle(
+                  color: LuminColors.textMuted,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            if (hint) ...[
+              const SizedBox(width: 4),
+              const Icon(
+                Icons.info_outline,
+                size: 12,
+                color: LuminColors.textMuted,
+              ),
+            ],
+          ],
         ),
         const SizedBox(height: 2),
         Text(
@@ -2243,14 +2266,7 @@ class _TradeDetailsCard extends StatelessWidget {
   }
 }
 
-/// The confidence score, labelled, with an explanation one tap away.
-///
-/// Why this is its own widget rather than a `Text`: the number needed a
-/// caption and the caption needed somewhere to live. Squeezing
-/// "Confidence 82.9 · A" into the card's top row at full size would crowd the
-/// symbol and the direction pill, which are what the card is read for — so
-/// the word is set small above the figure, and the detail that does not fit
-/// goes behind the tap.
+/// What the confidence score means, opened from the detail sheet.
 ///
 /// **The explanation says what the score is not.** A high number beside a
 /// trade invites the reading "this one is likely to win", and nothing in the
@@ -2285,164 +2301,97 @@ class _TradeDetailsCard extends StatelessWidget {
 /// not hold — the number keeps the caption it earns, the letter is labelled
 /// as the setup grade, and the sheet says outright that they are stamped at
 /// different points.
-class _ConfidenceBadge extends StatelessWidget {
-  const _ConfidenceBadge({required this.confidence, required this.grade});
-
-  final double confidence;
-
-  /// The engine's `quality_tier` (A+ / A / B / C) — its grade of the SETUP,
-  /// not of [confidence]. Rendered under its own caption for that reason.
-  /// Blank on an engine that did not report one, in which case nothing is
-  /// shown rather than a default letter being invented.
-  final String grade;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(LuminRadii.sm),
-      onTap: () => _explain(context),
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: LuminSpacing.sm,
-          vertical: 3,
-        ),
-        decoration: BoxDecoration(
-          color: LuminColors.accent.withValues(alpha: 0.10),
-          borderRadius: BorderRadius.circular(LuminRadii.sm),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            const Text(
-              'CONFIDENCE',
-              style: TextStyle(
-                color: LuminColors.textMuted,
-                fontSize: 12,
-                letterSpacing: 0.6,
-                fontWeight: FontWeight.w600,
-                height: 1.1,
-              ),
-            ),
-            Text(
-              confidence.toStringAsFixed(1),
-              style: const TextStyle(
-                color: LuminColors.accent,
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                height: 1.2,
-              ),
-            ),
-            // The letter sits under its OWN caption, never as "73.9 · A".
-            // A middot between them reads as one figure and its grade; these
-            // are two stamps taken at different points in scoring, and the
-            // feed shows them disagreeing. An engine that reports no tier
-            // renders nothing here rather than a made-up letter.
-            if (grade.trim().isNotEmpty)
-              Text(
-                'SETUP GRADE $grade',
-                style: const TextStyle(
-                  color: LuminColors.textMuted,
-                  fontSize: 12,
-                  letterSpacing: 0.4,
-                  fontWeight: FontWeight.w600,
-                  height: 1.25,
-                ),
-              ),
-          ],
-        ),
+void _explainConfidence(
+  BuildContext context,
+  double confidence,
+  String grade,
+) {
+  showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: LuminColors.bgCard,
+    shape: const RoundedRectangleBorder(
+      borderRadius:
+          BorderRadius.vertical(top: Radius.circular(LuminRadii.lg)),
+    ),
+    builder: (_) => Padding(
+      padding: const EdgeInsets.fromLTRB(
+        LuminSpacing.lg,
+        LuminSpacing.lg,
+        LuminSpacing.lg,
+        LuminSpacing.xl,
       ),
-    );
-  }
-
-  void _explain(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: LuminColors.bgCard,
-      shape: const RoundedRectangleBorder(
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(LuminRadii.lg)),
-      ),
-      builder: (_) => Padding(
-        padding: const EdgeInsets.fromLTRB(
-          LuminSpacing.lg,
-          LuminSpacing.lg,
-          LuminSpacing.lg,
-          LuminSpacing.xl,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Confidence ${confidence.toStringAsFixed(1)}',
+            style: const TextStyle(
+              color: LuminColors.textPrimary,
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: LuminSpacing.md),
+          const Text(
+            'How cleanly this setup matched its own criteria when it fired '
+            '— structure, momentum, volume and market regime, scored out of '
+            '100.',
+            style: TextStyle(
+              color: LuminColors.textSecondary,
+              fontSize: 14,
+              height: 1.45,
+            ),
+          ),
+          if (grade.trim().isNotEmpty) ...[
+            const SizedBox(height: LuminSpacing.md),
             Text(
-              'Confidence ${confidence.toStringAsFixed(1)}',
+              'Setup grade $grade',
               style: const TextStyle(
                 color: LuminColors.textPrimary,
-                fontSize: 18,
+                fontSize: 15,
                 fontWeight: FontWeight.w700,
               ),
             ),
-            const SizedBox(height: LuminSpacing.md),
+            const SizedBox(height: 6),
             const Text(
-              'How cleanly this setup matched its own criteria when it fired '
-              '— structure, momentum, volume and market regime, scored out of '
-              '100.',
+              'A separate stamp, not a grade of the number above. The '
+              'engine grades the setup once, when it is first scored; the '
+              'confidence figure is then adjusted several more times before '
+              'the signal is sent, and the grade is not recalculated. So a '
+              'high score can carry a lower letter and the other way round '
+              '— they describe different moments, and neither is wrong.',
               style: TextStyle(
                 color: LuminColors.textSecondary,
                 fontSize: 14,
                 height: 1.45,
               ),
             ),
-            if (grade.trim().isNotEmpty) ...[
-              const SizedBox(height: LuminSpacing.md),
-              Text(
-                'Setup grade $grade',
-                style: const TextStyle(
-                  color: LuminColors.textPrimary,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 6),
-              const Text(
-                'A separate stamp, not a grade of the number above. The '
-                'engine grades the setup once, when it is first scored; the '
-                'confidence figure is then adjusted several more times before '
-                'the signal is sent, and the grade is not recalculated. So a '
-                'high score can carry a lower letter and the other way round '
-                '— they describe different moments, and neither is wrong.',
-                style: TextStyle(
-                  color: LuminColors.textSecondary,
-                  fontSize: 14,
-                  height: 1.45,
-                ),
-              ),
-            ],
-            const SizedBox(height: LuminSpacing.md),
-            Container(
-              padding: const EdgeInsets.all(LuminSpacing.md),
-              decoration: BoxDecoration(
-                color: LuminColors.warn.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(LuminRadii.sm),
-                border: Border.all(color: LuminColors.warn.withValues(alpha: 0.30)),
-              ),
-              child: const Text(
-                'It is not a probability of profit. A high score does not '
-                'make a trade likely to win, and every signal can hit its '
-                'stop. Size accordingly.',
-                style: TextStyle(
-                  color: LuminColors.warn,
-                  fontSize: 13,
-                  height: 1.45,
-                  fontWeight: FontWeight.w600,
-                ),
+          ],
+          const SizedBox(height: LuminSpacing.md),
+          Container(
+            padding: const EdgeInsets.all(LuminSpacing.md),
+            decoration: BoxDecoration(
+              color: LuminColors.warn.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(LuminRadii.sm),
+              border: Border.all(color: LuminColors.warn.withValues(alpha: 0.30)),
+            ),
+            child: const Text(
+              'It is not a probability of profit. A high score does not '
+              'make a trade likely to win, and every signal can hit its '
+              'stop. Size accordingly.',
+              style: TextStyle(
+                color: LuminColors.warn,
+                fontSize: 13,
+                height: 1.45,
+                fontWeight: FontWeight.w600,
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
-    );
-  }
+    ),
+  );
 }
 
 /// The strategy line under the symbol: branded name, then the plain sentence.

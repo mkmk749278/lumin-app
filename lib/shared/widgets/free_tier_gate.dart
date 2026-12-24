@@ -130,7 +130,7 @@ class UpgradeSheet extends StatelessWidget {
     (Icons.smart_toy_rounded, 'Auto — hands-off, every eligible signal'),
     (Icons.vpn_key_rounded, 'Runs on your own exchange keys'),
     (Icons.trending_up_rounded, 'Pre-TP lock-in & auto-breakeven'),
-    (Icons.tune_rounded, 'Per-agent & risk controls (Auto)'),
+    (Icons.tune_rounded, 'Per-strategy & risk controls (Auto)'),
   ];
 
   @override

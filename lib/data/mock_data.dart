@@ -93,7 +93,7 @@ class MockSignal {
   /// SETUP, stamped once when the setup is scored. It is **not** a grade
   /// of [confidence]: that figure is adjusted several more times before
   /// dispatch and the tier is never recomputed, so the two routinely
-  /// disagree. Render them apart — see `_ConfidenceBadge`.
+  /// disagree. Render them apart — see `_explainConfidence`.
   ///
   /// Empty when the engine reported none. Do not substitute a letter:
   /// a default 'B' puts a grade on screen that nothing produced.

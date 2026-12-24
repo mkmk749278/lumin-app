@@ -56,14 +56,29 @@ void main() {
       }
     });
 
-    test('the badge captions the letter as a grade of the SETUP', () {
+    test('the detail sheet captions the letter as a grade of the SETUP', () {
       final src = sources['lib/features/signals/signals_page.dart']!;
       expect(
-        src.contains('SETUP GRADE'),
+        src.contains("_cell('Setup grade'"),
         isTrue,
         reason: 'The letter needs a caption naming what it grades. Without '
             'one it reads as a grade of the confidence figure beside it.',
       );
+    });
+
+    test('neither stamp is on a signal card, only in the detail sheet', () {
+      // Owner, 2026-12-24: the score does not predict the result (rank
+      // correlation 0.03 over 4,441 closed signals), so it is not a headline.
+      final src = sources['lib/features/signals/signals_page.dart']!;
+      final detail = src.indexOf('class _TradeDetailsCard');
+      final uses = RegExp(r'sig\.(confidence|tier)\b').allMatches(src);
+      expect(uses, isNotEmpty);
+      expect(uses.every((m) => m.start > detail), isTrue);
+      final banner = _withoutComments(
+        File('lib/features/signals/live_signals_banner.dart')
+            .readAsStringSync(),
+      );
+      expect(banner.contains('qualityTier'), isFalse);
     });
 
     test('the explain sheet no longer says the score is graded A+ to C', () {

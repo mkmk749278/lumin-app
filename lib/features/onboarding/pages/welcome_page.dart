@@ -185,9 +185,9 @@ class _Slide1 extends StatelessWidget {
               // DESCRIPTION table; the engine was running 29 setup
               // classes when this was measured (2026-09-21), so the
               // first claim a prospective subscriber read understated
-              // the product by half. The Agents page, which CAN ask the
+              // the product by half. The Strategies page, which CAN ask the
               // engine, is where the real count belongs.
-              _StatChip(label: 'AI analysts', icon: Icons.smart_toy_outlined),
+              _StatChip(label: 'Strategies', icon: Icons.insights_outlined),
               _StatChip(label: 'Paper mode first', icon: Icons.science_outlined),
             ],
           ),

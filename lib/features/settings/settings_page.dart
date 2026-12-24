@@ -166,7 +166,7 @@ class _SettingsPageState extends State<SettingsPage> implements ScrollToTop {
             rows: [
               SettingsRow(
                 icon: Icons.psychology_outlined,
-                label: 'AI agents',
+                label: 'Strategies',
                 // No count. This row cannot ask the engine how many
                 // setups it runs, and the 15 it used to quote was
                 // kAgents.length — the size of this build's

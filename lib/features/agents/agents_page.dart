@@ -56,11 +56,11 @@ class _AgentsPageState extends State<AgentsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Agents'),
+        title: const Text('Strategies'),
         actions: [
           IconButton(
             icon: const Icon(Icons.info_outline),
-            tooltip: 'About the agents',
+            tooltip: 'About the strategies',
             onPressed: () => _showAboutDialog(context),
           ),
         ],
@@ -86,8 +86,8 @@ class _AgentsPageState extends State<AgentsPage> {
               : stats == null
                   ? 'Showing Lumin\'s built-in descriptions — live stats could '
                       'not be loaded. Pull to retry.'
-                  : 'Each agent watches markets for a specific setup family. '
-                      'Tap an agent to see its live stats and recent signals.';
+                  : 'Each strategy watches markets for one setup family. '
+                      'Tap one to see its live stats and recent signals.';
           return RefreshIndicator(
             color: LuminColors.accent,
             onRefresh: _refresh,
@@ -103,8 +103,8 @@ class _AgentsPageState extends State<AgentsPage> {
                     ),
                     child: Text(
                       loading
-                          ? 'AI specialists'
-                          : '${agents.length} AI specialists',
+                          ? 'Strategies'
+                          : '${agents.length} strategies',
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                   ),
@@ -141,16 +141,18 @@ class _AgentsPageState extends State<AgentsPage> {
       context: context,
       builder: (_) => AlertDialog(
         backgroundColor: LuminColors.bgCard,
-        title: const Text("Lumin's AI agents"),
+        title: const Text("Lumin's strategies"),
         content: const Text(
-          'Each agent specialises in one type of market setup — '
+          'Each strategy looks for one type of market setup — '
           'breakouts, SR flips, momentum, divergence, and more. '
-          "When an agent's confidence clears the threshold, the signal fires.\n\n"
+          'When a setup meets its rules and clears the engine\'s checks, the '
+          'signal fires.\n\n'
           'The list comes from the engine, so it always shows every setup '
           'that is actually running. Some newer ones do not have a written '
           'description yet — their live stats are still there.\n\n'
-          'Per-agent toggles and custom thresholds are coming in a future '
-          'subscription tier. Stats populate as soon as that agent emits a signal.',
+          'Per-strategy toggles and custom thresholds are coming in a future '
+          'subscription tier. Stats appear as soon as that strategy sends a '
+          'signal.',
         ),
         actions: [
           TextButton(
@@ -634,7 +636,7 @@ class _RecentSignalsBlock extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: LuminSpacing.lg),
             child: Center(
               child: Text(
-                'No signals from this agent yet.\n'
+                'No signals from this strategy yet.\n'
                 'Will appear here as soon as it fires.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: LuminColors.textMuted, fontSize: 12),
@@ -758,7 +760,7 @@ class _ErrorBlock extends StatelessWidget {
           const Icon(Icons.cloud_off, color: LuminColors.loss, size: 32),
           const SizedBox(height: LuminSpacing.sm),
           const Text(
-            'Could not load agent stats',
+            'Could not load strategy stats',
             style: TextStyle(
               color: LuminColors.textPrimary,
               fontSize: 14,

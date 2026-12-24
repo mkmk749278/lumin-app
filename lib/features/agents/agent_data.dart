@@ -51,7 +51,7 @@ const List<Agent> kAgents = [
     specialty: 'Detects whale-sized order flow imbalances and rides the momentum until the impulse exhausts. Tape-driven — direction comes from real-time tick data, not technicals.',
     icon: Icons.waves_outlined),
   Agent(id: 'LIQUIDATION_REVERSAL', name: 'The Cascade Catcher', tagline: 'Post-liquidation reversal',
-    specialty: 'Waits for liquidation cascades to finish, then enters the snapback. Forced selling exhaustion creates clean reversals — but cascades are rare, so this agent is patient.',
+    specialty: 'Waits for liquidation cascades to finish, then enters the snapback. Forced selling exhaustion creates clean reversals — but cascades are rare, so this strategy is patient.',
     icon: Icons.bolt_outlined),
   Agent(id: 'CONTINUATION_LIQUIDITY_SWEEP', name: 'The Continuation Specialist', tagline: 'Trend-resume after pullback sweep',
     specialty: 'Finds liquidity sweeps that occur DURING a trend (mid-trend stop runs that reset positioning). Enters on the trend resumption — cleaner than fresh-trend entries.',
