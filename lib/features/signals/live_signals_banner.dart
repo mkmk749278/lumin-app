@@ -246,9 +246,7 @@ class LockedSignalCard extends StatelessWidget {
               if (signal.agentName.isNotEmpty) ...[
                 const SizedBox(height: 4),
                 Text(
-                  signal.qualityTier.isEmpty
-                      ? signal.agentName
-                      : '${signal.agentName} · ${signal.qualityTier} tier',
+                  signal.agentName,
                   style: const TextStyle(
                     color: LuminColors.textSecondary,
                     fontSize: 12,

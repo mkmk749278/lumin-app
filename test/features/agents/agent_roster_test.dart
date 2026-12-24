@@ -80,7 +80,7 @@ void main() {
         reason: 'the list is iterating the local description table again',
       );
       expect(
-        RegExp(r'\$\{kAgents\.length\} AI specialists').hasMatch(src),
+        RegExp(r'\$\{kAgents\.length\} strategies').hasMatch(src),
         isFalse,
         reason: 'the header is claiming a count it did not get from the engine',
       );

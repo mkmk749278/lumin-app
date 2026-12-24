@@ -418,7 +418,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
             _featureRow('Paper trading on live signals', false, true, true, true),
             _featureRow('One-tap "take trade"', false, false, true, true),
             _featureRow('Hands-off auto-execution', false, false, false, true),
-            _featureRow('Per-agent & risk controls', false, false, false, true),
+            _featureRow('Per-strategy & risk controls', false, false, false, true),
             const SizedBox(height: LuminSpacing.xs),
             const Text(
               EntitlementCopy.newAccount,
