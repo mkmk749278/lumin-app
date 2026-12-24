@@ -1,6 +1,6 @@
 # Lumin
 
-**AI Crypto Trading — Powered by 360 Crypto Eye**
+**Crypto Trading Signals — Powered by 360 Crypto Eye**
 
 Native Android app for the 360 Crypto Eye scalping signal engine. View live signals, configure auto-trade, switch between Live and Demo execution, and manage your Binance Futures account from your phone.
 

@@ -69,11 +69,11 @@ class _ReferralPageState extends State<ReferralPage> {
         rewards && stats.discountPercent > 0 ? stats.discountPercent : null;
     SharePlus.instance.share(ShareParams(
       text: discount != null
-          ? 'Join me on Lumin — AI crypto trading signals from the 360 '
+          ? 'Join me on Lumin — crypto futures trading signals from the 360 '
               'Crypto Eye engine. Sign up with my invite code '
               '${stats.code} and get $discount% off your first month of '
               'any plan!'
-          : 'Join me on Lumin — AI crypto trading signals from the 360 '
+          : 'Join me on Lumin — crypto futures trading signals from the 360 '
               'Crypto Eye engine. Use my invite code ${stats.code} when '
               'you sign up!',
     ));

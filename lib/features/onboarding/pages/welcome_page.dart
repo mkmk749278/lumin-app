@@ -162,7 +162,7 @@ class _Slide1 extends StatelessWidget {
           ),
           const SizedBox(height: LuminSpacing.md),
           const Text(
-            'AI-powered USDT futures signals, with optional '
+            'Rule-based USDT futures signals, with optional '
             'execution on your own Binance or CoinDCX account.',
             style: TextStyle(
               color: LuminColors.textSecondary,
