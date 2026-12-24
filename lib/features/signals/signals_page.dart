@@ -473,7 +473,7 @@ class _SignalsPageState extends State<SignalsPage>
         title: const Text('Setups'),
         // Engine-wide feed disclaimer — prevents subscribers from
         // confusing "ACTIVE" engine signals with their personal open
-        // positions.  The Trade tab is the per-user execution view.
+        // positions.  The Execution tab is the per-user view.
         // Left-aligned under the title at a readable size — centred 11px
         // muted text read as a stray footnote (UX review 2026-09-25).
         bottom: PreferredSize(
@@ -483,7 +483,7 @@ class _SignalsPageState extends State<SignalsPage>
             child: Padding(
               padding: const EdgeInsets.fromLTRB(LuminSpacing.lg, 0, LuminSpacing.lg, LuminSpacing.sm),
               child: const Text(
-                'All Lumin signals  •  Your own trades → Trade tab',
+                'All Lumin signals  •  Your own trades → Execution',
                 style: TextStyle(
                   color: LuminColors.textSecondary,
                   fontSize: 12,
@@ -505,7 +505,11 @@ class _SignalsPageState extends State<SignalsPage>
           // Automate-these-signals upsell — not for a guest, who has no
           // account to put a plan on yet.
           if (!isGuestSession(context))
-            const UpgradeBanner(slot: 'signals', compact: true),
+            const UpgradeBanner(
+              slot: 'signals',
+              compact: true,
+              gap: LuminSpacing.sm,
+            ),
           _FilterRow(current: _filter, onChanged: _setFilter),
           if (_filter == _SignalFilter.closed) ...[
             const SizedBox(height: LuminSpacing.sm),
@@ -776,7 +780,7 @@ class _SignalsEmpty extends StatelessWidget {
         const SizedBox(height: LuminSpacing.xs),
         Text(
           isLive
-              ? 'New signals appear here when they fire.\nCheck the Trade tab to see your open positions.'
+              ? 'New signals appear here when they fire.\nCheck Execution to see your open positions.'
               : 'Pull down to refresh.',
           textAlign: TextAlign.center,
           style: const TextStyle(color: LuminColors.textMuted, fontSize: 11),
@@ -1350,7 +1354,9 @@ class _SignalCard extends StatelessWidget {
     // Closed signals stay visible in the feed but faded out (owner brief
     // 2026-06-24) — the story stays, the eye goes to live signals.  A runner
     // mover at TP1_HIT is OPEN (engine is_open) and must not fade.
-    return sig.effectiveIsOpen ? card : Opacity(opacity: 0.55, child: card);
+    // 0.75, not 0.55 (2026-12-24): the muted labels and the result itself
+    // fell below readable contrast on the dark 2.0 card.
+    return sig.effectiveIsOpen ? card : Opacity(opacity: 0.75, child: card);
   }
 
   /// The per-account row: what Binance actually did, beside what the

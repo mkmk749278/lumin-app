@@ -26,7 +26,6 @@ import '../../shared/widgets/shimmer.dart';
 import '../../shared/widgets/upsell_banners.dart';
 import '../trade/paper_trades_page.dart';
 import '../trial/trial_gate.dart';
-import '../desk/desk_brief_card.dart';
 import 'alerts_tab.dart';
 import 'track_record_month_card.dart';
 import '../signals/signal_language.dart';
@@ -45,7 +44,6 @@ class PulsePage extends StatefulWidget {
 class _PulsePageState extends State<PulsePage>
     with SingleTickerProviderStateMixin
     implements ForegroundRefreshable, ScrollToTop {
-  final GlobalKey<DeskBriefCardState> _deskKey = GlobalKey<DeskBriefCardState>();
 
   /// Dashboard's own scroll view. Pulse has TWO top tabs and `TabBarView`
   /// keeps both alive, so one controller cannot serve them: it would be
@@ -171,7 +169,6 @@ class _PulsePageState extends State<PulsePage>
     // current bundle stays on screen until fresh data lands (no skeleton).
     if (!mounted) return;
     AppConfigScope.of(context).repo.invalidatePulseBundleCache();
-    _deskKey.currentState?.refresh();
     _resubscribe();
     // Alerts top-tab refreshes silently too (no-op when never mounted).
     _alertsKey.currentState?.refreshSilently();
@@ -185,9 +182,6 @@ class _PulsePageState extends State<PulsePage>
     // the refresh actually triggered).  Timeout at 5s so a backend
     // stall doesn't strand the UI in spin-forever.
     final repo = AppConfigScope.of(context).repo;
-    // The bundle invalidation below also drops the desk entry.
-    WidgetsBinding.instance
-        .addPostFrameCallback((_) => _deskKey.currentState?.refresh());
     final completer = Completer<void>();
     _refreshDone = completer;
     repo.invalidatePulseBundleCache();
@@ -279,9 +273,6 @@ class _PulsePageState extends State<PulsePage>
       padding: const EdgeInsets.only(top: LuminSpacing.md, bottom: LuminSpacing.xl),
       children: [
         if (!isLive) const PreviewBadge(),
-        // Lumin 2.0: the analyst's hourly read leads the Desk tab.
-        DeskBriefCard(key: _deskKey),
-        const SizedBox(height: LuminSpacing.md),
         _RegimeBar(engine: data.engine),
         const SizedBox(height: LuminSpacing.md),
         // Free trial: pops the welcome offer for a new customer (engine
@@ -291,7 +282,7 @@ class _PulsePageState extends State<PulsePage>
         // trial grants.
         const TrialGate(),
         // Subscription upsell on the landing tab — auto-hides at Auto tier.
-        const UpgradeBanner(slot: 'pulse'),
+        const UpgradeBanner(slot: 'pulse', gap: LuminSpacing.md),
         // A guest has no paper book or trades; "your P&L" would be a card of
         // zeros that invites a tap into pages that need an account.
         if (!isGuestSession(context)) ...[
@@ -563,7 +554,10 @@ class _TodayPnlCard extends StatelessWidget {
       return const _NotTradingYetCard();
     }
     final positive = userPnl.realisedUsd >= 0;
-    final color = positive ? LuminColors.success : LuminColors.loss;
+    // Nothing realised yet is neither a win nor a loss.
+    final color = userPnl.realisedUsd.abs() < 0.005
+        ? LuminColors.textSecondary
+        : (positive ? LuminColors.success : LuminColors.loss);
     final openSubtitle = userPnl.openPositionCount == 1
         ? '1 open position'
         : '${userPnl.openPositionCount} open positions';
@@ -606,7 +600,7 @@ class _TodayPnlCard extends StatelessWidget {
                 ),
                 const Spacer(),
                 Text(
-                  '${positive ? '+' : ''}\$${userPnl.realisedUsd.toStringAsFixed(2)}',
+                  formatPnl(userPnl.realisedUsd),
                   style: TextStyle(
                     color: color,
                     fontSize: 22,
@@ -713,7 +707,7 @@ class _NotTradingYetCard extends StatelessWidget {
                   ),
                   SizedBox(height: 2),
                   Text(
-                    'Connect Binance on the Trade tab to start '
+                    'Connect your exchange on the Execution tab to start '
                     'auto-trading signals on your own account.',
                     style: TextStyle(
                       color: LuminColors.textSecondary,
@@ -907,8 +901,7 @@ class _PnlAggregateCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final positive = value >= 0;
     final color = positive ? LuminColors.success : LuminColors.loss;
-    final formatted =
-        '${positive ? '+' : ''}\$${value.toStringAsFixed(2)}';
+    final formatted = formatPnl(value);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1425,7 +1418,7 @@ class _ErrorView extends StatelessWidget {
           const SizedBox(height: LuminSpacing.sm),
           const Center(
             child: Text(
-              'Pull down to refresh, or check Menu → API keys.',
+              'Pull down to refresh.',
               textAlign: TextAlign.center,
               style: TextStyle(color: LuminColors.textMuted, fontSize: 11),
             ),

@@ -212,7 +212,7 @@ class _InstallBannerState extends State<InstallBanner> {
           armed
               ? 'Signal notifications enabled.'
               : 'Notifications stayed off — you can enable them anytime '
-                  'from Menu → Notifications.',
+                  'from Account → Notifications.',
         ),
         behavior: SnackBarBehavior.floating,
       ),

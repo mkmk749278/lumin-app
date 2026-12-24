@@ -136,8 +136,7 @@ class _TakeSignalSheetState extends State<TakeSignalSheet> {
             _loading = false;
             _loadError =
                 'Your trading platform is CoinDCX, but no CoinDCX API key is '
-                'connected. Connect one on Settings → Auto-trade & execution '
-                '→ Trading platform & API keys.';
+                'connected. Connect one on Account → Auto-trade & execution.';
           });
           return;
         }
@@ -182,8 +181,8 @@ class _TakeSignalSheetState extends State<TakeSignalSheet> {
         setState(() {
           _loading = false;
           _loadError =
-              'No Binance API key connected. Connect one on Settings → '
-              'Auto-trade & execution → Trading platform & API keys — '
+              'No Binance API key connected. Connect one on '
+              'Account → Auto-trade & execution — '
               'Lumin places and manages the order for you.';
         });
         return;
@@ -194,11 +193,9 @@ class _TakeSignalSheetState extends State<TakeSignalSheet> {
         setState(() {
           _loading = false;
           _loadError =
-              'No Binance API key found. Connect one on Settings → '
-              'Auto-trade & execution → Trading platform & API keys '
-              '(recommended — Lumin places and manages the order for '
-              'you), or store device API keys on Settings → API keys for '
-              'phone-side orders.';
+              'No Binance API key connected. Connect one on '
+              'Account → Auto-trade & execution — '
+              'Lumin places and manages the order for you.';
         });
         return;
       }
@@ -320,12 +317,12 @@ class _TakeSignalSheetState extends State<TakeSignalSheet> {
         message = 'Order placed on $_venueName'
             '${qty != null ? ' — qty ${qty.toStringAsFixed(6)}' : ''}. '
             'Lumin manages the SL/TPs from here; track it on '
-            'Trade → Live.';
+            'Execution → Live.';
       } else if (result.queued) {
         queued = true;
         message = result.detail ??
-            'Take queued — the result will appear in Recent Activity '
-                'on the Trade tab.';
+            'Take queued — the result will appear under Your trades '
+                'on the Execution tab.';
       } else {
         // Business rejection — route through the same translation the
         // Recent Activity card uses, never the raw engine detail (which
@@ -652,7 +649,7 @@ class _TakeSignalSheetState extends State<TakeSignalSheet> {
                 'Lumin sizes the order from your position size, places '
                 'the entry + stop-loss${_venue == 'coindcx' ? ' + take-profit' : ' + take-profits'} on $_venueName, and '
                 'manages the position. Change your position size in '
-                'Settings → Auto-trade.',
+                'Account → Auto-trade & execution.',
                 style: const TextStyle(
                   color: LuminColors.textSecondary,
                   fontSize: 12,

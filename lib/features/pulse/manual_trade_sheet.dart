@@ -375,7 +375,7 @@ class _ManualTradeSheetState extends State<ManualTradeSheet> {
           ? 'Limit order resting on Binance — it will fill when price reaches your entry.'
           : 'Order placed on Binance.';
     } else if (r.queued) {
-      msg = r.detail ?? 'Working — the result will appear in Recent Activity.';
+      msg = r.detail ?? 'Working — the result will appear on the Execution tab.';
     } else {
       // An engine rejection carries a class and maybe a Binance code: route
       // it through the same translation the Trade tab uses, so one failure

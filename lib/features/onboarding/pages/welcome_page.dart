@@ -363,21 +363,29 @@ class _ExampleSignalCardState extends State<ExampleSignalCard>
                 children: [
                   Row(
                     children: [
-                      const Flexible(
-                        child: Text(
-                          'BTCUSDT',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: LuminColors.textPrimary,
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                          ),
+                      // One Expanded holds the name and the side. A Flexible name
+                      // beside a Spacer got half the free width, so the first
+                      // screen anyone sees read "BTCU…" (2026-12-24).
+                      Expanded(
+                        child: Row(
+                          children: [
+                            const Flexible(
+                              child: Text(
+                                'BTCUSDT',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: LuminColors.textPrimary,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: LuminSpacing.sm),
+                            _pill('LONG', LuminColors.success),
+                          ],
                         ),
                       ),
-                      const SizedBox(width: LuminSpacing.sm),
-                      _pill('LONG', LuminColors.success),
-                      const Spacer(),
                       const SizedBox(width: LuminSpacing.sm),
                       _pill('EXAMPLE', LuminColors.textMuted),
                     ],

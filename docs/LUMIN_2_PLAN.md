@@ -5,6 +5,17 @@ checked against the three repos and the analyst ledger before anything was
 planned. This file is the plan of record; each phase ships as its own PR
 pair (engine + app) and updates the status table at the bottom.
 
+> **2026-12-24: the AI analyst is dropped (owner).** Everything below that
+> depends on it is cancelled: the Desk Brief, analyst setups and dossier,
+> forecasts, Phase 1a, Phase 2's brief and strip, Phase 3's desk log and Phase 5.
+> The engine's signal paths are the only signal source. Still planned:
+> - Setups: `Active | Closed` cards with a price ladder.
+> - Markets: level cap with "All levels", label culling, non-ASCII tickers.
+> - Execution: paper-first with $1,000, a toggle that is never bright when
+>   blocked, `Executed | Skipped` history with the fix button.
+> - Account: a methodology screen in place of the agents roster, billing polish.
+> - Phase 6 pre-launch.
+
 ## 1. Decisions (owner, 2026-11-25)
 
 | Question | Answer |

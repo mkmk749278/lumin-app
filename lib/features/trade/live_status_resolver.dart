@@ -170,9 +170,7 @@ LiveStatus resolveLiveStatus({
               // if it is already connected, that is an instruction to redo
               // finished work on the screen that spends their money.
               ? 'We couldn\'t check this just now — don\'t re-add your key.'
-              : runtime.isCoinDCX
-                  ? 'Settings → Auto-trade & execution → Trading platform & API keys.'
-                  : 'Settings → Auto-trade & execution → Binance API key.',
+              : 'Account → Auto-trade & execution.',
     ),
     if (runtime.isCoinDCX && runtime.venueOpen != null)
       LiveGate(
@@ -197,14 +195,14 @@ LiveStatus resolveLiveStatus({
         hint: runtime.tierAllowsAuto!
             ? null
             : 'Hands-off auto-trade needs the Auto plan. '
-                'Menu → Subscription.',
+                'Account → Subscription.',
       ),
     if (runtime.preferencesBlockAll)
       const LiveGate(
         label: 'Filters allow signals',
         ok: false,
         hint: 'Your setup/market filters exclude every signal. '
-            'Settings → Auto-trade.',
+            'Account → Auto-trade & execution.',
       ),
   ];
 

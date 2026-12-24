@@ -96,7 +96,7 @@ CI builds **both** artifacts on every `main` push and attaches both to the auto-
 
 **Boot** (`lib/main.dart`): edge-to-edge system UI → `Firebase.initializeApp` → one-shot legacy-JWT cleanup → `NotificationService.init` (FCM; never throws — a Play-Services hiccup must not block start) → `AppConfig.load` → `LuminApp`. First-run gate: `WelcomePage` → `WelcomeConsentPage` (18+ / risk / not-advice checkboxes; re-shows on consent-version bump) → Firebase phone-OTP `AuthGate` → `NavShell`.
 
-**NavShell tabs**: Pulse (Dashboard/Alerts), Signals, Charts, Trade (paper trades), Menu (Settings).
+**NavShell tabs**: Desk (Dashboard/Alerts, `pulse_page.dart`), Setups (signals), Markets (charts), Execution (`trade_page.dart`), Account (settings). Copy that sends a user somewhere uses these names; `test/nav_copy_test.dart` fails on a retired one.
 
 **Repository seam** (`lib/data/repository.dart`): `LuminRepository` is the single seam between UI and data. `MockRepository` (offline/preview) vs `HttpRepository` (live engine) is chosen at startup from `AppConfig` (`dataSource: mock|live` + `apiBaseUrl`). Pages never do HTTP directly — new data behaviour means a new repository method on both implementations.
 

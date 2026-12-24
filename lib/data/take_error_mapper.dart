@@ -123,7 +123,7 @@ TakeErrorMessage translateTakeHttpError(int status, String rawDetail) {
     case 403:
       return const TakeErrorMessage(
         headline: 'One-tap trades need the Assist plan',
-        action: 'Upgrade in Menu → Subscription to take signals in a tap.',
+        action: 'Upgrade in Account → Subscription to take signals in a tap.',
         recovery: TakeRecovery.subscription,
       );
     case 409:
