@@ -50,6 +50,7 @@ import 'live_status_resolver.dart';
 import 'paper_trades_page.dart';
 import '../../shared/widgets/lumin_switch.dart';
 import '../../shared/friendly_error.dart';
+import 'enable_live_dialog.dart';
 
 class _TradeBundle {
   const _TradeBundle({
@@ -414,78 +415,7 @@ class _TradePageState extends State<TradePage>
   /// LIVE.  Same gate as the Auto-trade settings page (Phase 3b-2),
   /// inlined here so both entry points to live-mode get the same
   /// explicit opt-in.
-  Future<bool?> _confirmLiveFlip() {
-    return showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: LuminColors.bgCard,
-        title: const Row(
-          children: [
-            Icon(Icons.warning_amber_rounded,
-                color: LuminColors.loss, size: 20),
-            SizedBox(width: LuminSpacing.sm),
-            Expanded(
-              child: Text(
-                'Enable LIVE auto-trade?',
-                style: TextStyle(
-                  color: LuminColors.textPrimary,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ],
-        ),
-        content: const Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Lumin will place real Binance Futures orders without '
-              'per-signal confirmation while the app is open.',
-              style: TextStyle(
-                color: LuminColors.textPrimary,
-                fontSize: 13,
-                height: 1.4,
-              ),
-            ),
-            SizedBox(height: LuminSpacing.sm),
-            Text(
-              '• Sized by your position-size % × leverage cap\n'
-              '• Idempotent per signal (each fires at most once)\n'
-              '• Auto-trade pauses when the app backgrounds\n'
-              '• Tap the AUTO banner to stop immediately',
-              style: TextStyle(
-                color: LuminColors.textSecondary,
-                fontSize: 12,
-                height: 1.5,
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text(
-              'Cancel',
-              style: TextStyle(color: LuminColors.textSecondary),
-            ),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: LuminColors.loss,
-              foregroundColor: LuminColors.bgDeep,
-            ),
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text(
-              'Enable LIVE',
-              style: TextStyle(fontWeight: FontWeight.w700),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Future<bool?> _confirmLiveFlip() => showEnableLiveDialog(context);
 
   Future<void> _changeMode(String newMode) async {
     if (_switchingMode) return;
